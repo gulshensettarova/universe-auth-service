@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005
+      author: Gulshan Sattarova
+      changes:
+        - createTable:
+            tableName: revoked_tokens
+            remarks: "Keeps track of invalidated tokens"
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: token
+                  type: VARCHAR(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: revoked_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP

@@ -1,0 +1,50 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002
+      author: Gulshan Sattarova
+      changes:
+        - createTable:
+            tableName: roles
+            remarks: "Defines system roles (e.g., ADMIN, TEACHER, STUDENT)"
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: description
+                  type: VARCHAR(255)
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: "ADMIN"
+              - column:
+                  name: description
+                  value: "System administrator"
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: "TEACHER"
+              - column:
+                  name: description
+                  value: "University teacher"
+        - insert:
+            tableName: roles
+            columns:
+              - column:
+                  name: name
+                  value: "STUDENT"
+              - column:
+                  name: description
+                  value: "University student"
